@@ -1,243 +1,54 @@
-# E-commerce — Artigos eletrônicos
+# E-commerce — Byte & Box
 
-Front-end de loja online de artigos eletrônicos.
+Front-end de loja online (catálogo, carrinho, checkout e histórico) feito com **React + Vite**.  
+Estado e dados ficam no **localStorage** do navegador — não há backend nesta versão.
 
 **Autor:** [Yuri Medeiros](https://github.com/ymedeiros228)
 
----
-> **Descrição curta**
->
-> Backend RESTful para o e‑commerce **Plugado** — gerencia produtos, categorias, usuários, carrinhos, pedidos e integrações de pagamento. Este README explica instalação, variáveis de ambiente, rotas principais, scripts e como subir para o Git/produção.
+## Stack
 
----
+- React 18
+- Vite
+- React Router DOM
+- CSS próprio (`src/styles.css`)
 
+## Funcionalidades
 
-1. Descrição
-2. Recursos (features)
-3. Tecnologias
-4. Pré‑requisitos
-5. Instalação local
-6. Variáveis de ambiente (exemplo)
-7. Banco de dados e migração/seeding
-8. Scripts úteis (npm)
-9. API — endpoints principais (resumo)
-10. Autenticação e autorização
-11. Testes
-12. Deploy
-13. Contribuição
-14. Dúvidas / Contato
-15. Licença
+- Listagem e cadastro/edição de produtos
+- Carrinho de compras
+- Checkout com endereço
+- Histórico de pedidos
+- Persistência local (localStorage)
 
----
-
-
-Este repositório contém o código do backend do Plugado — responsável por fornecer a API consumida pelo front‑end do e‑commerce. A API expõe endpoints para gerenciamento de catálogo (produtos/categorias), autenticação de usuários, carrinho, pedidos e integração com provedores de pagamento.
-
-> ⚠️ **Observação:** este README foi escrito para cobrir um fluxo genérico. Se algum detalhe (ORM, nome do banco, provedores) estiver diferente no seu projeto, me diga qual é que eu atualizo o README.
-
-
-* Registro / login de usuário (com JWT)
-* Perfis de usuário (cliente / admin)
-* CRUD de produtos e categorias
-* Carrinho de compras
-* Criação e listagem de pedidos
-* Integração com gateway de pagamento (ex.: Stripe) — placeholder
-* Validação e tratamento de erros centralizado
-* Documentação de API (ex.: Swagger / Postman collection)
-
-
-Este projeto usa (exemplo):
-
-* Node.js (v16+ ou v18+)
-* Express.js
-* MongoDB (com Mongoose) — ou outro banco configurado no `.env`
-* JSON Web Tokens (JWT) para autenticação
-* bcrypt para hash de senhas
-* dotenv para variáveis de ambiente
-* Jest / Supertest para testes (opcional)
-* Docker (opcional)
-
-> Ajuste a lista conforme o stack real do seu projeto.
-
-
-* Node.js instalado
-* npm ou yarn
-* MongoDB rodando localmente ou acesso a uma instância remota
-* (Opcional) Docker e Docker Compose se houver `docker-compose.yml`
-
-
-Clone o repositório e instale dependências:
+## Como rodar
 
 ```bash
-git clone git@github.com:seu-usuario/plugado-backend.git
-cd plugado-backend
 npm install
-```
-
-Copie o arquivo de exemplo de variáveis de ambiente e edite:
-
-```bash
-cp .env.example .env
-```
-
-Inicie o servidor em modo de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-O servidor deverá subir em `http://localhost:3000` (ou porta configurada em `.env`).
+App em: `http://localhost:5173`
 
+## Scripts
 
-Coloque no `.env` (exemplo):
+| Comando | Descrição |
+|---------|-----------|
+| `npm run dev` | Desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run preview` | Preview do build |
 
-```
-NODE_ENV=development
-PORT=3000
-MONGO_URI=mongodb://localhost:27017/plugado
-JWT_SECRET=supersegredotoken
-JWT_EXPIRES_IN=7d
-BCRYPT_SALT_ROUNDS=10
-STRIPE_SECRET_KEY=sk_test_xxx
-FRONTEND_URL=http://localhost:5173
-```
-
-> **Importante:** nunca comite o `.env` com valores reais. Use `.env.example` no repositório.
-
-
-* Se usar MongoDB com Mongoose, crie scripts de seed para popular usuários e produtos de teste.
-* Exemplo de comando para seed:
-
-```bash
-npm run seed:import
-npm run seed:destroy
-```
-
-Inclua instruções específicas caso utilize migrações (TypeORM, Migrate, etc.).
-
-
-Sugestão de scripts no `package.json`:
-
-```json
-{
-  "scripts": {
-    "start": "node ./dist/server.js",
-    "dev": "nodemon --watch src --exec ts-node src/server.ts",
-    "build": "tsc",
-    "lint": "eslint . --fix",
-    "test": "jest --runInBand",
-    "seed:import": "node ./seeder/import.js",
-    "seed:destroy": "node ./seeder/destroy.js"
-  }
-}
-```
-
-Adapte conforme seu setup (JavaScript puro vs TypeScript).
-
-
-Abaixo está um resumo das rotas mais relevantes. Substitua as rotas conforme a implementação real.
-
-
-* `POST /api/auth/register` — registra usuário
-* `POST /api/auth/login` — realiza login e retorna JWT
-* `POST /api/auth/refresh` — (opcional) renova token
-
-
-* `GET /api/users` — listar usuários (admin)
-* `GET /api/users/:id` — obter perfil
-* `PUT /api/users/:id` — atualizar usuário
-
-
-* `GET /api/products` — listar produtos (com filtros, paginação)
-* `GET /api/products/:id` — detalhes do produto
-* `POST /api/products` — criar produto (admin)
-* `PUT /api/products/:id` — atualizar produto (admin)
-* `DELETE /api/products/:id` — remover (admin)
-
-
-* `GET /api/categories`
-* `POST /api/categories` (admin)
-
-
-* `GET /api/cart` — obter carrinho do usuário
-* `POST /api/cart` — adicionar item
-* `PUT /api/cart` — atualizar quantidade
-* `DELETE /api/cart/:itemId` — remover item
-
-
-* `POST /api/orders` — criar pedido / checkout
-* `GET /api/orders` — listar pedidos do usuário
-* `GET /api/orders/:id` — detalhes do pedido
-* `PUT /api/orders/:id` — atualizar status (admin)
-
-
-* `POST /api/payments/create-payment-intent` — criar pagamento (Stripe)
-* `POST /api/webhooks/stripe` — webhook para confirmar pagamentos
-
-> Inclua exemplos de request/response quando possível (Postman/Insomnia collection é ideal).
-
-
-* A API usa JWT. Proteja rotas autenticadas com middleware (`authMiddleware`) que verifica o token e popula `req.user`.
-* Use middleware `isAdmin` para rotas administrativas.
-
-Exemplo de como enviar token no header:
+## Estrutura
 
 ```
-Authorization: Bearer <JWT_TOKEN>
+src/
+  components/   # ProductList, Cart, Checkout, OrderHistory…
+  assets/
+  App.jsx
+  main.jsx
+  styles.css
 ```
 
+## Observação de portfólio
 
-* Testes unitários e de integração com Jest + Supertest.
-* Para rodar os testes:
-
-```bash
-npm test
-```
-
-* Recomenda‑se usar um banco de testes (ex.: `MONGO_URI_TEST`) para evitar poluir a base de desenvolvimento.
-
-
-Passos gerais para deploy (Heroku, Render, Railway, Fly.io, etc.):
-
-1. Configure variáveis de ambiente na plataforma de hospedagem.
-2. Configure `Procfile` (se Heroku) ou Dockerfile se usar contêiner.
-3. Ajuste a `PORT` para usar `process.env.PORT || 3000`.
-4. Configure as URIs do banco com string segura (ex.: Mongo Atlas).
-5. Se usar webhooks (Stripe), exponha endpoints com URL pública (use ngrok em dev).
-
-Com Git:
-
-```bash
-git add .
-git commit -m "Mensagem de commit"
-git push origin main
-```
-
-
-Se outras pessoas forem contribuir, adicione:
-
-* Guidelines de branch (`main` protegido, `develop` etc.)
-* Convenção de commits (ex.: Conventional Commits)
-* Código de conduta e CONTRIBUTING.md
-
-
-Se precisar que eu ajuste esse README com detalhes reais do projeto (por exemplo: rotas exatas, modelos Mongoose, nomes de scripts, provider de pagamento utilizado, exemplos de request/response), me mande esses detalhes e eu atualizo o arquivo.
-
-
-Defina a licença do projeto (por exemplo MIT):
-
-```
-MIT License
-```
-
----
-
-
-* `Postman` ou `Insomnia` export com collection das rotas
-* `Swagger` (OpenAPI) para documentação automática
-* `Dockerfile` e `docker-compose.yml` para facilitar deploy local
-* `CI/CD` (GitHub Actions) para rodar testes e lint automaticamente
-
----
-
-*README gerado por ChatGPT — se quiser eu personalizo agora com os nomes exatos das rotas, scripts e variáveis do seu projeto.*
+Projeto de front para praticar fluxos de e-commerce no cliente.  
+Para APIs, auth e pagamentos, veja o flagship **[SIGAPS](https://github.com/ymedeiros228/sigaps)** (NestJS + PostgreSQL).
